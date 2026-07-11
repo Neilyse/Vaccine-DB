@@ -71,14 +71,7 @@ values(1,1),
 (9,9),
 (10,10);
 
---Q1 
 
-select  s.supplier_name ,v.vaccine_name
-from  supplier_vaccine sv 
-inner join suppliers s
-on sv.supplier_id= s.supplier_id
-inner join vaccine v
-on sv.vaccine_id=v.vaccine_id;
 
 select * from supplier_vaccine;
 select s.supplier-, v.vaccine
@@ -142,16 +135,7 @@ TelephoneNumber VARCHAR(20)
  
  select * from health_facilities;
  
- select hf.facility_Name 
- from Distribution d
- inner join health_facilities hf
- on d.facility_id=hf.facil ity_id
- Inner join batche b
- on d.batch_id=b.batch_id
- select
- inner join vaccine v
- on b.vaccine_id=v.vaccine_id
- where v.vaccine_name='Fervex';
+ 
 
 CREATE TABLE staffMembers (
 staffID SERIAL PRIMARY KEY,
@@ -234,4 +218,38 @@ ON d.facility_id=hf.facility_id;
  where d.QuantitDistributed>65
  group by hf.facility_Name ;
 
--- answers of 
+-- answers of  assignment
+--Q1 
+
+select  s.supplier_name ,v.vaccine_name
+from  supplier_vaccine sv 
+inner join suppliers s
+on sv.supplier_id= s.supplier_id
+inner join vaccine v
+on sv.vaccine_id=v.vaccine_id;
+
+--Q2
+select hf.facility_Name 
+ from Distribution d
+ inner join health_facilities hf
+ on d.facility_id=hf.facil ity_id
+ Inner join batche b
+ on d.batch_id=b.batch_id
+inner join vaccine v
+ on b.vaccine_id=v.vaccine_id
+ where v.vaccine_name='Fervex';
+
+--Q3
+
+--Q4
+
+--Q5
+
+--Q6
+
+--Q7
+
+--Q8
+
+
+
