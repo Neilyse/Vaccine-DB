@@ -243,7 +243,11 @@ from Distribution d
 
 
 --Q5
-
+select hf.facility_Name,count(sm.FullName)
+from health_facilities hf
+inner join staffMembers sm
+on hf.facility_id=sm.facility_id
+group by hf.facility_Name;
 
 
 --Q6
