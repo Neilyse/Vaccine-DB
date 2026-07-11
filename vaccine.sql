@@ -195,12 +195,7 @@ ON b.vaccine_id=v.vaccine_id
 INNER JOIN Health_facilities hf
 ON d.facility_id=hf.facility_id;
 
- select hf.facility_Name 
- from Distribution d
- inner join health_facilities hf
- on d.facility_id=hf.facility_id
- where d.QuantitDistributed>65
- group by hf.facility_Name ;
+
 
 -- answers of  assignment
 --Q1 
@@ -262,6 +257,12 @@ having count(sm.FullName) >1;
 --Q7
 
 --Q8
+ select hf.facility_Name 
+ from Distribution d
+ inner join health_facilities hf
+ on d.facility_id=hf.facility_id
+ where d.QuantitDistributed>65
+ group by hf.facility_Name ;
 
 
 
