@@ -151,19 +151,6 @@ facility_id INT REFERENCES Health_facilities(facility_id)
  
 select * from  staffMembers;
 
-
-
-select hf.facility_Name,count(sm.FullName)
-from health_facilities hf
-inner join staffMembers sm
-on hf.facility_id=sm.facility_id
-group by hf.facility_Name
-having count(sm.FullName) >1;
-
-
-
-
-
 CREATE TABLE Distribution (
 DistributionID SERIAL PRIMARY KEY,
 DistributionDATE DATE,
