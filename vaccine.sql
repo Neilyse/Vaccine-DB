@@ -18,15 +18,7 @@ values('ibuprophene','Kenya','one',20),
 ('Anginovog','Morocco','Ten',11);
 select* from vaccine;
 
- select v.vaccine_name
- from Distribution d
- inner join  Health_facilities hf
- on d.facility_id=hf.facility_id
- inner join batche b
- on d.batch_id=b.batch_id
- inner join vaccine v
-  on b.vaccine_id=v.vaccine_id
- where hf.facility_Name='CROIX-SUD';
+
  
  
 
@@ -240,6 +232,15 @@ inner join vaccine v
  where v.vaccine_name='Fervex';
 
 --Q3
+ select v.vaccine_name
+ from Distribution d
+ inner join  Health_facilities hf
+ on d.facility_id=hf.facility_id
+ inner join batche b
+ on d.batch_id=b.batch_id
+ inner join vaccine v
+  on b.vaccine_id=v.vaccine_id
+ where hf.facility_Name='CROIX-SUD';
 
 --Q4
 
