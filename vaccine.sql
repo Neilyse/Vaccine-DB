@@ -150,11 +150,8 @@ facility_id INT REFERENCES Health_facilities(facility_id)
  ('Rex','Cytotechnologist','0745412345',8);
  
 select * from  staffMembers;
-select hf.facility_Name,count(sm.FullName)
-from health_facilities hf
-inner join staffMembers sm
-on hf.facility_id=sm.facility_id
-group by hf.facility_Name;
+
+
 
 select hf.facility_Name,count(sm.FullName)
 from health_facilities hf
@@ -187,12 +184,7 @@ Values('2026-12-10',50,1,1),
 ('2026-09-10',100,9,8);
 select * from Distribution;
 
-select  hf.facility_Name,
-sum(d.QuantitDistributed) 
-from Distribution d
- inner join health_facilities hf
- on d.facility_id=hf.facility_id
- group by hf.facility_Name;
+
 
 Select d.DistributionID,v.vaccine_name,hf.facility_Name,d.QuantitDistributed
 From Distribution d 
@@ -243,8 +235,16 @@ inner join vaccine v
  where hf.facility_Name='CROIX-SUD';
 
 --Q4
+select  hf.facility_Name,sum(d.QuantitDistributed) 
+from Distribution d
+ inner join health_facilities hf
+ on d.facility_id=hf.facility_id
+ group by hf.facility_Name;
+
 
 --Q5
+
+
 
 --Q6
 
