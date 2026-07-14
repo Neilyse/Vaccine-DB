@@ -251,5 +251,45 @@ having count(sm.FullName) >1;
  where d.QuantitDistributed>65
  group by hf.facility_Name ;
 
+ --class work
+ --1
+ 
+ select *from  staffMembers 
+ where position ='Therapist';
+ 
+ --2
+ 
+ select count(*) 
+ As total_vaccine
+ from vaccine ;
+ --3
+ select max (quantityReceived)
+ as highest_quantityRecieved
+ from  batche;
+
+ --4
+  select  min(quantityReceived)
+ as highest_quantityRecieved
+ from  batche;
+
+ --5
+ select  *
+ from batche
+ order by quantityReceived asc;
+ 
+ --6
+ select sm.FullName,hf.facility_Name
+ from health_facilities hf
+ Inner join staffMembers sm
+ on sm.facility_id=hf.facility_id;
+
+ --subquery
+ select * from batche 
+ where manufacturing_date= (
+ 	select min(manufacturing_date)
+	 from batche
+ );
+ 
+
 
 
